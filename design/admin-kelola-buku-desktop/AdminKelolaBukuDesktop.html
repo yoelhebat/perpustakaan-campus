@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Kelola Buku — Portal Perpustakaan Kampus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="690491ef72a7df12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5E3FF',
+        'on-primary-container': '#001C3B',
+        'primary-dark': '#133155',
+        'accent': '#F2B134',
+        'on-accent': '#1A1C1A',
+        'accent-container': '#FFEED9',
+        'on-accent-container': '#422C00',
+        'background': '#F8F7F4',
+        'on-background': '#1A1C1A',
+        'surface': '#F8F7F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1EE',
+        'surface-container': '#E9E8E5',
+        'surface-container-high': '#E3E2DF',
+        'on-surface': '#1A1C1A',
+        'on-surface-variant': '#43474E',
+        'outline': '#74777F',
+        'outline-variant': '#C4C6CF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex">
+
+  <!-- Admin Sidebar -->
+  <aside class="hidden lg:flex w-64 min-h-screen bg-primary text-on-primary flex-col justify-between shrink-0 border-r border-primary-dark">
+    <div class="p-6 flex flex-col gap-8">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_library</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-primary">Admin Pustaka</span>
+          <span class="font-body text-body-sm text-primary-container">Portal Kampus</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi admin" class="flex flex-col gap-1.5">
+        <a href="../dashboard-admin-desktop/DashboardAdminDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary hover:bg-primary-dark font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-kelola-buku-desktop/AdminKelolaBukuDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary-dark text-accent font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          <span>Kelola Buku</span>
+        </a>
+        <a href="../admin-usulan-buku-desktop/AdminUsulanBukuDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary hover:bg-primary-dark font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+          <span>Usulan Buku</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-6 border-t border-primary-dark">
+      <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-primary-container hover:text-on-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Keluar ke Portal</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-h-screen min-w-0">
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-2">
+      <h1 class="font-headline text-title-lg text-on-surface">Kelola Koleksi Buku</h1>
+      <span class="font-body text-body-md text-on-surface-variant">Dr. Rina Hartati • Kepala Pustakawan</span>
+    </header>
+
+    <main class="flex-1 p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Tabel Buku -->
+      <section class="lg:col-span-8 flex flex-col gap-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-headline text-headline-sm text-on-surface">Daftar Buku</h2>
+          <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-on-primary px-4 py-2 rounded font-label shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Tambah Buku</span>
+          </button>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Judul Buku</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Penulis</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Tahun</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Stok</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Pengantar Algoritma &amp; Struktur Data</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant">Dr. Hendra Wijaya</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums">2024</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">6</td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="px-2.5 py-1 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low">Ubah</button>
+                    <button type="button" class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label text-label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Metodologi Penelitian Kuantitatif</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant">Prof. Dr. Sugiyono</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums">2023</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">8</td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="px-2.5 py-1 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low">Ubah</button>
+                    <button type="button" class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label text-label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Ekonomi Makro Indonesia Kontemporer</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant">Dr. Sri Lestari</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums">2025</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">1</td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="px-2.5 py-1 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low">Ubah</button>
+                    <button type="button" class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label text-label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Hukum Tata Negara &amp; Konstitusi</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant">Prof. Bagus Santoso</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums">2022</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">4</td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="px-2.5 py-1 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low">Ubah</button>
+                    <button type="button" class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label text-label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Form Buku -->
+      <section class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-on-surface">Form Data Buku</h2>
+        <form class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Judul Buku</span>
+            <input type="text" placeholder="Masukkan judul buku" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Penulis</span>
+            <input type="text" placeholder="Nama penulis" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Tahun</span>
+              <input type="number" placeholder="2026" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface tabular-nums">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Stok</span>
+              <input type="number" placeholder="5" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface tabular-nums">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Kategori</span>
+            <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface">
+              <option>Ilmu Komputer</option>
+              <option>Ekonomi &amp; Bisnis</option>
+              <option>Ilmu Hukum</option>
+              <option>Metodologi Riset</option>
+            </select>
+          </label>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 w-full inline-flex items-center justify-center bg-primary hover:bg-primary-dark text-on-primary px-4 py-2.5 rounded font-label">
+            <span data-design-text-token="label-lg">Simpan Buku</span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Perpustakaan Kampus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="690491ef72a7df12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5E3FF',
+        'on-primary-container': '#001C3B',
+        'primary-dark': '#133155',
+        'accent': '#F2B134',
+        'on-accent': '#1A1C1A',
+        'accent-container': '#FFEED9',
+        'on-accent-container': '#422C00',
+        'background': '#F8F7F4',
+        'on-background': '#1A1C1A',
+        'surface': '#F8F7F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1EE',
+        'surface-container': '#E9E8E5',
+        'surface-container-high': '#E3E2DF',
+        'on-surface': '#1A1C1A',
+        'on-surface-variant': '#43474E',
+        'outline': '#74777F',
+        'outline-variant': '#C4C6CF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-primary text-on-primary sticky top-0 z-30 border-b border-primary-dark">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+      <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+        <span class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_library</span>
+        </span>
+        <span class="font-headline text-title-lg text-on-primary">Perpustakaan Kampus</span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="font-label text-label-lg text-accent border-b-2 border-accent py-1">Beranda</a>
+        <a href="../katalog-buku-desktop/KatalogBukuDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Katalog Buku</a>
+        <a href="../usulan-buku-desktop/UsulanBukuDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Usulan Buku</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="../login-admin-desktop/LoginAdminDesktop.html" data-component-id="button-accent" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 bg-accent hover:bg-accent-container text-on-accent px-4 py-2 rounded font-label transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Login Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero dengan Kotak Pencarian Buku -->
+    <section class="relative bg-primary text-on-primary overflow-hidden">
+      <div class="max-w-7xl mx-auto px-page-margin py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+            Temukan Sumber Ilmu &amp; Referensi Akademik Terpercaya
+          </h1>
+          <p class="font-body text-body-lg text-primary-container max-w-prose text-pretty">
+            Jelajahi ribuan koleksi buku cetak, skripsi, dan jurnal ilmiah untuk mendukung riset serta perkuliahan sivitas akademika.
+          </p>
+
+          <form action="../katalog-buku-desktop/KatalogBukuDesktop.html" class="bg-surface-container-lowest p-2 rounded-md flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-2xl border border-outline-variant">
+            <label for="hero-search" class="sr-only">Cari judul buku, penulis, atau ISBN</label>
+            <div class="flex items-center flex-1">
+              <span class="material-symbols-outlined text-on-surface-variant pl-2.5" aria-hidden="true">search</span>
+              <input id="hero-search" type="search" placeholder="Cari judul buku, penulis, atau ISBN..." class="flex-1 border-0 bg-transparent font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+            </div>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-on-primary px-5 py-2.5 rounded font-label transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">Cari Buku</span>
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="../usulan-buku-desktop/UsulanBukuDesktop.html" data-component-id="button-accent" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-accent hover:bg-accent-container text-on-accent px-5 py-2.5 rounded font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">post_add</span>
+              <span data-design-text-token="label-lg">Usulkan Buku</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <img src="../images/hero-ruang-baca.jpg" alt="Suasana ruang baca modern Perpustakaan Kampus" class="w-full h-80 object-cover rounded-md border border-primary-dark" data-stitch-original-src="7a66fb6365249405===../../images/hero_library.jpg">
+        </div>
+      </div>
+    </section>
+
+    <!-- Sambutan Kepala Perpustakaan -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-3">
+          <img src="../images/kepala-perpustakaan.jpg" alt="Dr. Rina Hartati, M.Hum., Kepala Perpustakaan Kampus" class="w-full max-w-xs aspect-square object-cover rounded-md border border-outline-variant" data-stitch-original-src="ef6e5d8306cf6dbc===../../images/head_librarian.jpg">
+        </div>
+        <div class="lg:col-span-9 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface">Sambutan Kepala Perpustakaan</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            “Perpustakaan Kampus berkomitmen menjadi jantung literasi dan pusat kolaborasi riset. Kami terus memperbarui koleksi fisik maupun akses digital agar setiap mahasiswa dan dosen memperoleh referensi terbaik dengan layanan yang ramah dan cepat.”
+          </p>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface">Dr. Rina Hartati, M.Hum.</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Kepala UPT Perpustakaan Kampus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita (3 Kartu) & Pengumuman -->
+    <section class="max-w-7xl mx-auto px-page-margin pb-section grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Berita: 3 Kartu -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Berita Terkini</h2>
+          <a href="../katalog-buku-desktop/KatalogBukuDesktop.html" class="font-label text-label-lg text-primary hover:underline">Lihat Koleksi Baru</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="../images/berita-jurnal-digital.jpg" alt="Mahasiswa mengakses jurnal digital" class="w-full h-36 object-cover" data-stitch-original-src="0598a2b8d2698495===../../images/news_digital_journal.jpg">
+            <div class="p-4 flex flex-col gap-2 flex-1">
+              <span class="font-body text-body-sm text-on-surface-variant">28 Des 2026</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Perluasan Akses Jurnal Internasional 2026</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Akses penuh ke basis data IEEE dan ScienceDirect kini aktif melalui portal SSO.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="../images/berita-koleksi-buku.jpg" alt="Koleksi buku ajar baru" class="w-full h-36 object-cover" data-stitch-original-src="14d1502a939d2fec===../../images/news_collection.jpg">
+            <div class="p-4 flex flex-col gap-2 flex-1">
+              <span class="font-body text-body-sm text-on-surface-variant">22 Des 2026</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Penambahan 420 Buku Referensi Semester Genap</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Koleksi baru mencakup teknik informatika, ekonomi pembangunan, dan metodologi riset.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="../images/berita-lokakarya-literasi.jpg" alt="Lokakarya literasi informasi" class="w-full h-36 object-cover" data-stitch-original-src="8a978ec5a80ff247===../../images/news_workshop.jpg">
+            <div class="p-4 flex flex-col gap-2 flex-1">
+              <span class="font-body text-body-sm text-on-surface-variant">15 Des 2026</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lokakarya Sitasi Ilmiah &amp; Manajemen Referensi</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Pelatihan penggunaan Zotero dan Mendeley untuk mahasiswa tingkat akhir.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Pengumuman -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <h2 class="font-headline text-headline-md text-on-surface">Pengumuman</h2>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-accent bg-accent px-2 py-0.5 rounded-full self-start">Penting</span>
+            <h3 class="font-title text-title-md text-on-surface mt-1">Jam Operasional Libur Akhir Tahun</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-balance">Layanan sirkulasi buka pukul 09.00–15.00 WIB pada 29–31 Des 2026.</p>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-body text-body-sm text-on-surface-variant">24 Des 2026</span>
+            <h3 class="font-title text-title-md text-on-surface">Bebas Pustaka Wisuda Periode I</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Pengajuan surat bebas pustaka dibuka daring hingga 15 Januari 2027.</p>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-body text-body-sm text-on-surface-variant">18 Des 2026</span>
+            <h3 class="font-title text-title-md text-on-surface">Usulan Pengadaan Buku 2027</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Mahasiswa dapat mengajukan usulan buku baru melalui formulir daring.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Visi & Misi -->
+    <section class="bg-surface-container-low border-y border-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 bg-primary text-on-primary rounded-md p-8 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md bg-accent text-on-accent px-2.5 py-1 rounded-full self-start">Visi Kami</span>
+            <h2 class="font-headline text-headline-md text-on-primary">Pusat Pengetahuan Akademik Unggul &amp; Inklusif</h2>
+            <p class="font-body text-body-md text-primary-container text-pretty">
+              Menjadi perpustakaan perguruan tinggi rujukan nasional dalam penyediaan sumber informasi ilmiah, literasi digital, dan ruang belajar kolaboratif.
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-8 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface">Misi Perpustakaan</h2>
+          <ul class="flex flex-col gap-3 font-body text-body-md text-on-surface-variant">
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">check_circle</span>
+              <span>Mengembangkan koleksi buku cetak dan digital yang relevan dengan kurikulum seluruh program studi.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">check_circle</span>
+              <span>Menyelenggarakan layanan sirkulasi, referensi, dan penelusuran informasi berbasis teknologi modern.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">check_circle</span>
+              <span>Menumbuhkan budaya riset dan literasi akademik melalui ruang baca yang nyaman serta pelatihan berkala.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Studi -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface">Koleksi per Program Studi</h2>
+        <a href="../katalog-buku-desktop/KatalogBukuDesktop.html" class="font-label text-label-lg text-primary hover:underline">Jelajahi Semua</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <a href="../katalog-buku-desktop/KatalogBukuDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-2 transition-colors duration-state-change">
+          <header class="flex items-center justify-between gap-2">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Teknik Informatika</h3>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">3.420 koleksi buku</p>
+        </a>
+        <a href="../katalog-buku-desktop/KatalogBukuDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-2 transition-colors duration-state-change">
+          <header class="flex items-center justify-between gap-2">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ekonomi &amp; Bisnis</h3>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">2.890 koleksi buku</p>
+        </a>
+        <a href="../katalog-buku-desktop/KatalogBukuDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-2 transition-colors duration-state-change">
+          <header class="flex items-center justify-between gap-2">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ilmu Hukum</h3>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">2.150 koleksi buku</p>
+        </a>
+        <a href="../katalog-buku-desktop/KatalogBukuDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-2 transition-colors duration-state-change">
+          <header class="flex items-center justify-between gap-2">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pendidikan &amp; Sastra</h3>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">4.110 koleksi buku</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section class="max-w-7xl mx-auto px-page-margin pb-section flex flex-col gap-6">
+      <h2 class="font-headline text-headline-md text-on-surface">Fasilitas Perpustakaan</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">menu_book</span>
+          <h3 class="font-title text-title-md text-on-surface">Ruang Baca Tenang</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">Area studi individu dengan pencahayaan alami dan stopkontak di setiap meja.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">groups</span>
+          <h3 class="font-title text-title-md text-on-surface">Ruang Diskusi Kelompok</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">8 ruang kedap suara berkapasitas 6–10 orang dengan layar presentasi.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">computer</span>
+          <h3 class="font-title text-title-md text-on-surface">Kiosk Katalog &amp; Riset</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">24 unit komputer akses cepat OPAC dan repositori tugas akhir.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">wifi</span>
+          <h3 class="font-title text-title-md text-on-surface">Wi-Fi Kampus Berkecepatan Tinggi</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">Koneksi nirkabel merata di seluruh lantai gedung perpustakaan.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-dark text-on-primary border-t border-primary">
+    <div class="max-w-7xl mx-auto px-page-margin py-10 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded bg-accent text-on-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_library</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-primary">Perpustakaan Kampus</span>
+        </div>
+        <p class="font-body text-body-sm text-primary-container max-w-sm">
+          Gedung Perpustakaan Pusat Lt. 1–4, Jl. Pendidikan Raya No. 12, Kampus Terpadu.
+        </p>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2">
+        <h3 class="font-title text-title-md text-on-primary">Jam Layanan</h3>
+        <p class="font-body text-body-sm text-primary-container tabular-nums">Senin – Jumat: 08.00 – 20.00 WIB</p>
+        <p class="font-body text-body-sm text-primary-container tabular-nums">Sabtu: 09.00 – 15.00 WIB</p>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-2">
+        <h3 class="font-title text-title-md text-on-primary">Tautan Cepat</h3>
+        <a href="../katalog-buku-desktop/KatalogBukuDesktop.html" class="font-body text-body-sm text-primary-container hover:text-accent">Katalog Buku</a>
+        <a href="../usulan-buku-desktop/UsulanBukuDesktop.html" class="font-body text-body-sm text-primary-container hover:text-accent">Form Usulan Buku</a>
+        <a href="../login-admin-desktop/LoginAdminDesktop.html" class="font-body text-body-sm text-primary-container hover:text-accent">Portal Admin</a>
+      </div>
+    </div>
+    <div class="border-t border-primary py-4">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span class="font-body text-body-sm text-primary-container">© 2026 Portal Perpustakaan Kampus. Hak Cipta Dilindungi.</span>
+        <span class="font-body text-body-sm text-primary-container">perpustakaan@kampus.ac.id</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>
