@@ -56,3 +56,14 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Deploy ke Vercel (PostgreSQL Supabase)
+
+Konfigurasi deployment: `Dockerfile.vercel` (FrankenPHP, PHP 8.4, `pdo_pgsql`, build aset Vite), `Caddyfile`, `vercel.json` (`framework: container`), dan `.dockerignore`.
+
+1. Buat proyek PostgreSQL di Supabase dan salin detail koneksi (pooled).
+2. Di Vercel → Settings → Environment Variables, isi `APP_KEY` (dari `php artisan key:generate --show`), `APP_URL`, `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT=5432`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`, serta `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`. Semua nilai rahasia hanya disimpan di Vercel, bukan di berkas proyek.
+3. Deploy dengan `vercel deploy --prod` atau impor repository ke Vercel.
+4. Jalankan migrasi dan seeder sekali dari komputer lokal:
+   `vercel env pull .env.vercel`, lalu `php artisan migrate --env=vercel --force` dan `php artisan db:seed --env=vercel --force`. Jangan menjalankan `migrate:fresh` pada database online.
+5. Matikan Deployment Protection (Vercel Authentication) agar beranda dan katalog dapat dibuka publik tanpa login.
